@@ -204,7 +204,7 @@ export function viewExpenses(state, filterCat, query) {
       <label>Date <input type="date" name="date" value="2026-11-28" required></label>
       <label>What was it? <input type="text" name="merchant" placeholder="e.g. GreenMart — weekly shop" required></label>
       <label>Category <select name="category">${CATEGORIES.map((c) => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}</select></label>
-      <label>Amount <span class="money-input">$<input type="number" name="amount" min="0.01" step="0.01" placeholder="0.00" required></span></label>
+      <label>Amount <span class="money-input">$<input type="number" name="amount" min="0" step="any" placeholder="0.00" required></span></label>
       <button class="btn btn-primary" type="submit">Add expense</button>
     </form>
     <div class="filter-row">
@@ -241,7 +241,7 @@ export function viewGoals(state) {
           <p>${esc(g.blurb)}</p>
           <p class="muted">${left === 0 ? 'Fully funded — well done.' : `${MONEY(left)} to go · about ${MONEY(monthly)} a month finishes it in a year.`}</p>
           <form class="goal-add" data-goal="${g.id}">
-            <label>Add to this goal <span class="money-input">$<input type="number" name="amount" min="1" step="5" placeholder="50" required></span></label>
+            <label>Add to this goal <span class="money-input">$<input type="number" name="amount" min="0" step="any" placeholder="50" required></span></label>
             <button class="btn" type="submit">Add</button>
           </form>
         </article>`;
